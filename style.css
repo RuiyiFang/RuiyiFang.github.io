@@ -610,13 +610,11 @@ sup {
     text-align: center;
 }
 
-/* MapMyVisitors renders a 300px-wide map here */
+/* MapMyVisitors sizes its map to this box's width */
 .visitor-map {
-    display: flex;
-    justify-content: center;
-    width: 100%;
+    width: 300px;
     max-width: 100%;
-    overflow-x: auto;
+    margin: 0 auto;
 }
 
 /* Lightbox for enlarged overview figures --------------------------------- */

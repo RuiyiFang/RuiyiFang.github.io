@@ -11,20 +11,15 @@ Visit: https://ruiyifang.github.io
 ```
 ruiyifang.github.io/
 │
-├── index.html          # Main HTML file
-├── style.css          # CSS styles
-├── script.js          # JavaScript for interactivity
-├── README.md          # Project documentation
+├── index.html          # All page content
+├── style.css           # Layout, typography and colours
+├── script.js           # Menu, news folding, BibTeX toggle/copy, figure lightbox
+├── README.md           # Project documentation
 │
-├── images/            # Image assets
-│   └── profile.jpg    # Your profile photo
-│
-├── cv/               # CV and documents
-│   └── Ruiyi_Fang_CV.pdf
-│
-└── papers/           # Research papers (optional)
-    ├── paper1.pdf
-    └── paper2.pdf
+└── images/
+    ├── profile.jpg                 # Profile photo
+    ├── overview_<name>.png         # Overview figure of each selected paper
+    └── London Section Chapter,CIS11.pdf
 ```
 
 ## 🚀 Deployment Instructions on GitHub Pages
@@ -131,54 +126,54 @@ git push origin main
 
 ### Add New Publications
 
-Each selected publication has an overview figure and a one-to-two sentence TL;DR.
-Put the figure in `images/overview_<name>.png` (a PNG about 1600px wide works well).
-If the file does not exist yet, the card shows `data-acronym` and `data-venue` as a
+Each selected publication has an overview figure, a one-to-two sentence TL;DR and a
+BibTeX entry. Put the figure in `images/overview_<name>.png` (a PNG about 1600px wide
+works well). If the file does not exist yet, the thumbnail shows `data-acronym` as a
 placeholder, so the figure appears as soon as the PNG is uploaded. Clicking a figure
-opens it enlarged.
+opens it enlarged; the BibTeX button shows the entry with a Copy button.
+
+Mark your own name with `<span class="me">`, equal contribution with `<sup>*</sup>`
+and corresponding authorship with `<sup>&dagger;</sup>`. Each `id` (`pub-name`,
+`bib-name`) must be unique.
 
 ```html
-<article class="publication-item">
-    <a class="pub-figure" href="images/overview_name.png" data-acronym="NAME" data-venue="Venue Year" aria-label="Enlarge the NAME overview figure">
+<li class="pub" id="pub-name">
+    <a class="pub-thumb" href="images/overview_name.png" data-acronym="NAME" data-venue="Venue Year" aria-label="Enlarge the NAME overview figure">
         <img src="images/overview_name.png" alt="Overview of NAME" loading="lazy">
-        <span class="pub-figure-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>
+        <span class="pub-badge">Venue Year</span>
     </a>
-    <div class="pub-body">
-        <div class="pub-meta">
-            <span class="pub-badge">Venue Year</span>
-            <!-- optional: <span class="pub-badge oral">Oral</span> -->
-        </div>
-        <h3>Paper Title</h3>
-        <p class="authors"><strong>Your Name</strong>, Co-author Names</p>
+    <div class="pub-info">
+        <h3 class="pub-title"><a href="link-to-paper" target="_blank" rel="noopener">Paper Title</a></h3>
+        <p class="pub-authors"><span class="me">Ruiyi Fang</span>, Co-author Names</p>
+        <p class="pub-venue"><em>Full Venue Name (ABBR)</em>, Year <!-- optional: <span class="pub-highlight">Oral</span> --></p>
         <p class="pub-tldr"><span class="pub-tldr-label">TL;DR</span> One or two sentences on the idea.</p>
         <div class="pub-links">
-            <a href="link-to-paper" class="pub-link" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
-            <a href="link-to-code" class="pub-link" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+            <a class="pub-btn" href="link-to-paper" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-btn" href="link-to-code" target="_blank" rel="noopener">Code</a>
+            <button class="pub-btn bib-toggle" type="button" aria-expanded="false" aria-controls="bib-name">BibTeX</button>
         </div>
+        <div class="bibtex" id="bib-name" hidden><pre><code>@inproceedings{key,
+  title     = {Paper Title},
+  author    = {Fang, Ruiyi and ...},
+  booktitle = {...},
+  year      = {2026}
+}</code></pre></div>
     </div>
-</article>
+</li>
 ```
 
-### Update Research Interests
-
-Edit the interest tags in `index.html`:
-
-```html
-<div class="interest-tags">
-    <span class="tag">Your Interest 1</span>
-    <span class="tag">Your Interest 2</span>
-</div>
-```
+News items older than the first six are folded behind a "Show older news" button: add
+`is-older` to their `<li class="news-item">`.
 
 ### Modify Color Scheme
 
-Edit CSS variables in `style.css`:
+Edit the CSS variables at the top of `style.css`:
 
 ```css
 :root {
-    --primary-color: #2563eb;  /* Change main color */
-    --secondary-color: #1e40af; /* Change secondary color */
-    --accent-color: #3b82f6;    /* Change accent color */
+    --accent: #1d4e89;      /* links, venue badges */
+    --accent-dark: #123862; /* link hover */
+    --highlight: #a4262c;   /* "New" and "Oral" labels */
 }
 ```
 
@@ -195,6 +190,12 @@ Edit CSS variables in `style.css`:
    git push origin main
    ```
 3. Changes will be live in a few minutes
+
+**If you changed `style.css` or `script.js`**, also bump the version in `index.html`
+(`style.css?v=YYYYMMDD` and `script.js?v=YYYYMMDD`). GitHub Pages lets browsers cache
+files for about 10 minutes, so without a new version a visitor can get the new HTML
+with the old CSS and see a broken layout. If a page looks broken right after an
+update, a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows) also fixes it.
 
 ### Add Google Analytics (Optional)
 
@@ -214,13 +215,11 @@ Add before `</head>` in `index.html`:
 ## 🎨 Features
 
 - ✅ Responsive design (mobile-friendly)
-- ✅ Smooth scrolling navigation
-- ✅ Interactive timeline
-- ✅ Publication showcase
-- ✅ Social media links
-- ✅ Print-friendly CV
-- ✅ SEO optimized
-- ✅ Fast loading
+- ✅ Sticky navigation that highlights the current section
+- ✅ Selected publications with overview figures, TL;DRs and copyable BibTeX
+- ✅ Collapsible news list
+- ✅ Print-friendly layout
+- ✅ SEO metadata (description, Open Graph, schema.org Person)
 - ✅ Cross-browser compatible
 
 ## 📱 Browser Support
@@ -254,4 +253,4 @@ For questions or suggestions, please contact:
 
 ---
 
-**Last Updated**: September 2026
+**Last Updated**: November 2026

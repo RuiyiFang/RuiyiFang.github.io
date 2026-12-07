@@ -253,4 +253,4 @@ For questions or suggestions, please contact:
 
 ---
 
-**Last Updated**: November 2026
+**Last Updated**: December 2026
